@@ -1,4 +1,4 @@
-# venture-nix
+# Venture VR Nix Flake
 
 Unofficial Nix flake for [Venture](https://github.com/Villagers654/Venture), a Meta Quest emulator.
 Packages the official v0.3.1 Linux release (x86_64 and aarch64).
