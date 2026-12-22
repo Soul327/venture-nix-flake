@@ -1,7 +1,7 @@
 { lib, stdenv, fetchurl, autoPatchelfHook, makeWrapper, addDriverRunpath
 , alsa-lib, dbus, fontconfig, libdrm, libgbm, libpulseaudio, libsecret, libva
 , libxkbcommon, pipewire, systemdLibs, vulkan-loader, wayland, libx11, libxext
-, xdg-utils
+, xdg-utils, steam-run
 }:
 
 let
@@ -48,8 +48,10 @@ stdenv.mkDerivation {
     cp -a . $out/opt/venture/
     mv $out/opt/venture/share $out/share
 
-    # A wrapper, not a copy: the launcher finds its files next to the real binary.
-    makeWrapper $out/opt/venture/venture $out/bin/venture \
+    # Start inside steam-run: SteamVR's OpenXR client needs a standard Linux
+    # library layout. The launcher still finds its files next to the real binary.
+    makeWrapper ${lib.getExe steam-run} $out/bin/venture \
+      --add-flags $out/opt/venture/venture \
       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
 
     runHook postInstall
